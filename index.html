@@ -3,13 +3,13 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>앵커텍스트 정비 가이드 — 문맥·목적지 대조 점검 절차 | SHIBUYA AGA</title>
- <meta name="description" content="키워드 과최적화 우려를 덜고 문맥과 목적지에 맞춘 앵커텍스트 정비 절차를 안내합니다. 전후 문맥 호환, 목적지 정보 일치, 유실 경로·속성 점검 기준.">
+ <title>앵커텍스트 수정 예시 | 같은 주소에 다른 링크 문구 쓰는 방법</title>
+ <meta name="description" content="상품 설명서 한 페이지를 설치 글과 관리 글에서 함께 연결한다면 문구를 어떻게 쓸까요? 앞 문장, 목적지에서 찾은 답, 수정 기록까지 확인하세요.">
  <link rel="canonical" href="https://aga-uhake.space/">
  
  <!-- Open Graph -->
- <meta property="og:title" content="앵커텍스트 정비 가이드 — 문맥·목적지 대조 점검 절차 | SHIBUYA AGA">
- <meta property="og:description" content="키워드 과최적화 우려를 덜고 문맥과 목적지에 맞춘 앵커텍스트 정비 절차를 안내합니다. 전후 문맥 호환, 목적지 정보 일치, 유실 경로·속성 점검 기준.">
+ <meta property="og:title" content="앵커텍스트 수정 예시 | 같은 주소에 다른 링크 문구 쓰는 방법">
+ <meta property="og:description" content="상품 설명서 한 페이지를 설치 글과 관리 글에서 함께 연결한다면 문구를 어떻게 쓸까요? 앞 문장, 목적지에서 찾은 답, 수정 기록까지 확인하세요.">
  <meta property="og:url" content="https://aga-uhake.space/">
  <meta property="og:type" content="website">
  
@@ -24,7 +24,7 @@
  --bg-card: #0a0a0f;
  --neon-poison: #39ff14;
  --text-white: #ffffff;
- --text-gray: #7e7e8a;
+ --text-gray: #b2b2c1;
  --border-brutal: 2px solid #39ff14;
  --border-thin: 1px solid rgba(57, 255, 20, 0.2);
  --font-mono: 'Share Tech Mono', monospace;
@@ -44,19 +44,7 @@
  font-family: var(--font-swiss), var(--font-kr);
  line-height: 1.6;
  letter-spacing: -0.01em;
- overflow-x: hidden;
- }
-
- /* Scanlines backdrop */
- body::after {
- content: "";
- position: fixed;
- top: 0; left: 0; width: 100vw; height: 100vh;
- background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
- background-size: 100% 4px, 6px 100%;
- z-index: 999;
- pointer-events: none;
- opacity: 0.3;
+ overflow-wrap: anywhere; word-break: keep-all;
  }
 
  .container {
@@ -70,7 +58,7 @@
  border-bottom: var(--border-brutal);
  padding: 20px 0;
  background: var(--bg-cyber);
- position: sticky;
+ position: static;
  top: 0;
  z-index: 100;
  }
@@ -114,209 +102,19 @@
  text-shadow: 0 0 8px var(--neon-poison);
  }
 
- /* Hero */
- .hero {
- padding: 100px 0 60px 0;
- position: relative;
- }
-
- .sys-status {
- font-family: var(--font-mono);
- font-size: 0.8rem;
- color: var(--neon-poison);
- margin-bottom: 20px;
- display: flex;
- align-items: center;
- gap: 8px;
- }
-
- .sys-pulse {
- width: 8px; height: 8px;
- background: var(--neon-poison);
- box-shadow: 0 0 10px var(--neon-poison);
- animation: pulse 1s infinite alternate;
- }
-
- @keyframes pulse {
- from { opacity: 0.3; }
- to { opacity: 1; }
- }
-
- h1 {
- font-size: clamp(2.2rem, 7vw, 4.2rem);
- font-weight: 900;
- text-transform: uppercase;
- line-height: 1.0;
- letter-spacing: -0.03em;
- margin-bottom: 30px;
- }
-
- h1 span {
- color: var(--neon-poison);
- text-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
- }
-
- .hero-box {
- border: var(--border-brutal);
- background: var(--bg-card);
- padding: 40px;
- margin-top: 40px;
- box-shadow: 8px 8px 0px var(--neon-poison);
- }
-
- .hero-box p {
- font-size: 1rem;
- color: var(--text-white);
- font-weight: 300;
- line-height: 1.7;
- }
-
- .btn-brutal {
- display: inline-block;
- border: var(--border-brutal);
- background: var(--neon-poison);
- color: var(--bg-cyber);
- padding: 14px 35px;
- font-family: var(--font-mono);
- font-weight: 700;
- text-transform: uppercase;
- text-decoration: none;
- letter-spacing: 0.1em;
- margin-top: 30px;
- transition: all 0.2s;
- }
-
- .btn-brutal:hover {
- background: var(--bg-cyber);
- color: var(--neon-poison);
- box-shadow: 0 0 15px var(--neon-poison);
- cursor: pointer;
- }
-
- /* Grid Panel Vitals */
- .grid-vitals {
- display: grid;
- grid-template-columns: repeat(4, 1fr);
- gap: 20px;
- margin: 60px 0;
- }
-
- .vital-item {
- border: var(--border-thin);
- background: var(--bg-card);
- padding: 25px;
- text-align: left;
- }
-
- .vital-item.highlight {
- border: var(--border-brutal);
- }
-
- .vital-num {
- font-family: var(--font-mono);
- font-size: 2rem;
- color: var(--neon-poison);
- font-weight: 700;
- }
-
- .vital-lbl {
- font-size: 0.72rem;
- color: var(--text-gray);
- text-transform: uppercase;
- margin-top: 5px;
- letter-spacing: 0.05em;
- }
-
- /* Surgical Procedures */
- .section-title {
- font-family: var(--font-mono);
- font-size: 1.8rem;
- color: var(--neon-poison);
- text-transform: uppercase;
- margin-bottom: 40px;
- border-bottom: var(--border-thin);
- padding-bottom: 10px;
- }
-
- .procedures-grid {
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 30px;
- margin-bottom: 80px;
- }
-
- .procedure-card {
- border: var(--border-thin);
- background: var(--bg-card);
- padding: 30px;
- position: relative;
- }
-
- .procedure-card:hover {
- border: var(--border-brutal);
- box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
- }
-
- .card-num {
- font-family: var(--font-mono);
- font-size: 3rem;
- color: rgba(57, 255, 20, 0.15);
- position: absolute;
- top: 15px; right: 20px;
- font-weight: 700;
- }
-
- .procedure-card h3 {
- font-size: 1.15rem;
- color: var(--text-white);
- margin-bottom: 15px;
- font-weight: 700;
- }
-
- .procedure-card p {
- font-size: 0.84rem;
- color: var(--text-gray);
- line-height: 1.6;
- }
-
- /* Terminal Console */
- .terminal-section {
- background: var(--bg-card);
- border: var(--border-brutal);
- padding: 40px;
- font-family: var(--font-mono);
- margin-bottom: 80px;
- }
-
- .terminal-header {
- border-bottom: var(--border-thin);
- padding-bottom: 15px;
- margin-bottom: 25px;
- color: var(--neon-poison);
- display: flex;
- justify-content: space-between;
- font-size: 0.85rem;
- }
-
- .terminal-body {
- font-size: 0.85rem;
- color: var(--text-white);
- }
-
- .terminal-line {
- margin-bottom: 10px;
- display: flex;
- gap: 15px;
- }
-
- .terminal-line span.cyan {
- color: #00ffff;
- }
-
- .terminal-line span.green {
- color: var(--neon-poison);
- }
-
+ .hero { padding: 48px 0; }
+ h1 { font-size: clamp(1.85rem, 5vw, 3.2rem); line-height: 1.3; margin-bottom: .6em; }
+ h1 span, a { color: var(--neon-poison); text-underline-offset: .2em; }
+ h2 { font-size: 1.4rem; }
+ main p { margin: 1em 0; max-width: 48em; }
+ main section { padding: 2em 0; border-bottom: var(--border-thin); }
+ .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+ article { padding: 1em; background: var(--bg-card); border: var(--border-thin); }
+ article strong { text-decoration: underline; text-underline-offset: .2em; }
+ table { border-collapse: collapse; width: 100%; text-align: left; }
+ th, td { padding: .75em; border-bottom: var(--border-thin); }
+ th:first-child { width: 30%; }
+ [aria-label="문의"] { padding: 20px; text-align: center; }
  /* Footer */
  footer {
  border-top: var(--border-brutal);
@@ -338,15 +136,15 @@
  }
 
  @media (max-width: 768px) {
- .grid-vitals { grid-template-columns: 1fr 1fr; }
- .procedures-grid { grid-template-columns: 1fr; }
- .footer-grid { grid-template-columns: 1fr; }
- nav { display: none; }
+ .container { padding: 0 20px; }
+ nav { gap: 14px; }
+ .nav-wrap { flex-wrap: wrap; gap: 12px; }
+ .examples, .footer-grid { grid-template-columns: 1fr; }
  }
  </style>
  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="twitter:title" content="앵커텍스트 정비 가이드 — 문맥·목적지 대조 점검 절차 | SHIBUYA AGA">
-<meta name="twitter:description" content="키워드 과최적화 우려를 덜고 문맥과 목적지에 맞춘 앵커텍스트 정비 절차를 안내합니다. 전후 문맥 호환, 목적지 정보 일치, 유실 경로·속성 점검 기준.">
+<meta name="twitter:description" content="상품 설명서 한 페이지를 설치 글과 관리 글에서 함께 연결한다면 문구를 어떻게 쓸까요? 앞 문장, 목적지에서 찾은 답, 수정 기록까지 확인하세요.">
 <style data-sales-ui-repair="20261010">
 main [id] {scroll-margin-top:128px;}
 </style>
@@ -364,171 +162,69 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
  <div class="container nav-wrap">
  <a href="/" class="logo">SHIBUYA <span>AGA</span></a>
  <nav>
- <a href="#vitals">// v.01_vitals</a>
- <a href="#procedures">// v.02_procedures</a>
- <a href="#console">// v.03_terminal</a>
+ <a href="#vitals">문구 예시</a>
+ <a href="#procedures">주소 확인</a>
+ <a href="#console">변경 기록</a>
  </nav>
  </div>
  </header>
 
  <main class="container">
  <section class="hero">
- <div class="sys-status">
- <div class="sys-pulse"></div>
- SERVICE_GUIDE: ANCHOR AUDIT // SHIBUYA_LAB
- </div>
- <h1>ANCHOR-TEXT<br><span>TRANSPLANT</span> SYSTEM.</h1>
- 
- <div class="hero-box">
- <p>도메인 지수의 불균형과 앵커텍스트의 키워드 편향은 흔히 도메인 탈모 현상에 비유되곤 합니다. ^^ 하지만 인위적인 황금 분산 비율이 검색 엔진의 무해성을 무조건 보증해 주지는 않는답니다. SHIBUYA AGA는 획일적인 공식을 맹신하기보다, 링크 라벨이 전후 문맥과 어울리는지 살피고 목적지 페이지에서 독자가 실질적인 답을 얻을 수 있도록 돕는 앵커텍스트 정비 절차를 안내합니다.</p>
- <p style="margin-top: 14px; font-size: 0.95rem; opacity: 0.9;">실무 점검 기준이 궁금하시다면 <a href="posts/qa-001-1kajydk.html" style="color: var(--neon-poison, #00ff66); text-decoration: underline;">앵커텍스트 이식 및 목적지 대조 가이드</a>에서 세부 대조법을 먼저 확인해 보세요. ^^</p>
- <a href="#console" class="btn-brutal">정비 안내 및 점검 절차 보기</a>
- </div>
+ <h1>같은 주소에 <span>다른 앵커텍스트</span>를 써도 될까요?</h1>
+ <p>네. 같은 설명서에 설치 순서와 청소 방법이 모두 있다면, 각 글에서 독자가 찾을 내용을 링크 문구에 적어 주세요. ^^</p>
+ <a href="#vitals">두 문장을 나란히 비교하기</a>
  </section>
-
- <div class="grid-vitals" id="vitals">
- <div class="vital-item">
- <div class="vital-num">STEP 01</div>
- <div class="vital-lbl">전후 문맥 호환 대조</div>
+ <section id="vitals">
+ <h2>설명서 하나를 두 글에서 연결할 때</h2>
+ <p>예를 들어 필터 설명서에 ‘설치’와 ‘세척’ 항목이 함께 있다고 해 볼게요. 아래에서 밑줄 친 말이 실제 링크에 들어갈 문구입니다.</p>
+ <div class="examples">
+ <article>
+ <h3>처음 설치하는 사람에게</h3>
+ <p>필터 방향을 헷갈리기 쉽죠. <strong>필터 끼우는 방향과 설치 순서</strong>를 그림으로 확인하세요.</p>
+ </article>
+ <article>
+ <h3>쓰던 필터를 청소하는 사람에게</h3>
+ <p>물로 씻기 전에 <strong>세척 가능한 부품 목록</strong>부터 살펴보세요.</p>
+ </article>
  </div>
- <div class="vital-item highlight">
- <div class="vital-num">STEP 02</div>
- <div class="vital-lbl">목적지 정보 일치 확인</div>
- </div>
- <div class="vital-item">
- <div class="vital-num">STEP 03</div>
- <div class="vital-lbl">유실 경로·속성 점검</div>
- </div>
- <div class="vital-item">
- <div class="vital-num">STEP 04</div>
- <div class="vital-lbl">정비 내역 대조 상담</div>
- </div>
- </div>
-
+ <p>설명서에 세척 가능한 부품 목록이 없다면 두 번째 링크는 그대로 쓸 수 없겠죠. 독자가 찾던 답이 있는 문서를 먼저 찾아 주세요. <a href="/posts/major_compare-003-1ib9mq0.html">링크 앞뒤 문장과 도착 페이지 제목을 맞춰 보는 법</a></p>
+ </section>
  <section id="procedures">
- <h2 class="section-title">Micro Anchor Procedures</h2>
- <div class="procedures-grid">
- <div class="procedure-card">
- <div class="card-num">01</div>
- <h3>비편향 앵커 이식 (Non-Bias Suture)</h3>
- <p>같은 목적지라도 가격 비교 글의 링크와 제품 사용 글의 링크는 앞 문장이 다릅니다. 전자는 어떤 조건을 비교하는지, 후자는 어떤 사용 설명을 받는지 라벨에서 알 수 있도록 정비합니다. 브랜드명·주소·일반 지시어를 획일적인 비율에 맞추기보다 실제 앞뒤 문장과 연결된 페이지를 같이 읽습니다. ^^ 이미 쓰는 주소는 유지하고, 바꾼 라벨과 그 이유를 변경 목록에서 대조합니다.</p>
- </div>
- <div class="procedure-card">
- <div class="card-num">02</div>
- <h3>LSI 맥락 주입 (LSI Infusion)</h3>
- <p>언어 모델이나 알고리즘의 신뢰 등급을 인위적으로 이식한다는 허황된 약속 대신, 링크 전후 문맥이 목적지 페이지의 실질적인 정보와 긴밀하게 호환되도록 문맥 텍스트를 충실히 보강합니다.</p>
- </div>
- <div class="procedure-card">
- <div class="card-num">03</div>
- <h3>독성 모발 disavow 스케일링</h3>
- <p>단순 순위 변동마다 무차별적으로 링크를 거부하지 않습니다. 대량의 부자연스러운 스팸 링크와 직접 조치 위험이 실제로 확인될 때에만 신중하게 제거 및 Disavow 검토 목록을 대조하여 정비합니다. ^^</p>
- </div>
- </div>
+ <h2>문구만 고쳐도 되는 경우</h2>
+ <p>주소가 열리고 필요한 설명도 있는데 ‘여기’라고만 적혀 있다면 문구부터 바꿔 보세요. Google도 짧고 구체적인 링크 문구와 주변 문맥을 함께 살피도록 안내합니다. <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=ko">Google의 링크 작성 예시</a></p>
+ <p>반대로 설명서 대신 오류 화면이 뜬다면 문구를 바꿔도 독자는 갈 곳이 없어요. 실제 도착 주소를 다시 확인한 뒤 링크가 빠졌는지, 유료 링크의 표기가 맞는지도 살펴보세요. <a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=ko">광고와 유료 링크의 속성 안내</a></p>
  </section>
-
- <section class="terminal-section" id="console">
- <div class="terminal-header">
- <div>WORKFLOW_GUIDE: /usr/local/bin/aga-transplant-flow</div>
- <div>MODE: STATIC_MANUAL_AUDIT // STATUS: READY</div>
- </div>
- <div class="terminal-body">
- <div class="terminal-line">
- <span class="cyan">shibuya-aga@workflow:~$</span>
- <span>guide --step 01 --target "내 사이트 URL 및 현행 앵커 목록"</span>
- </div>
- <div class="terminal-line">
- <span class="green">[STEP_01]</span>
- <span>정비 대상 URL 접수: 현재 사용 중인 앵커 텍스트와 연결 목적지 주소 확인.</span>
- </div>
- <div class="terminal-line">
- <span class="cyan">shibuya-aga@workflow:~$</span>
- <span>guide --step 02 --check "문맥 호환성 및 목적지 해답 대조"</span>
- </div>
- <div class="terminal-line">
- <span class="green">[STEP_02]</span>
- <span>문맥 대조 분석: 인위적 수치 공식 대신 목적지에서 독자가 얻는 정보 적합성 점검.</span>
- </div>
- <div class="terminal-line">
- <span class="cyan">shibuya-aga@workflow:~$</span>
- <span>guide --step 03 --consult "대표 문의 창구 상담 진행"</span>
- </div>
- <div class="terminal-line">
- <span class="green">[STEP_03]</span>
- <span>정비 계획 대조: 변경할 라벨·연결 주소·문맥을 같은 목록에 담아 하단 대표 창구로 문의해 주세요. ^^</span>
- </div>
- </div>
+ <section id="console">
+ <h2>수정 내역은 어떻게 남길까요?</h2>
+ <p>기존 글 주소와 연결할 주소를 적고, 바뀐 문구와 이유를 같은 줄에 남겨 두세요. 다음에 확인할 사람이 두 주소를 다시 열어 볼 수 있도록요. ^^</p>
+ <table>
+ <thead><tr><th scope="col">기록 항목</th><th scope="col">설치 글의 예</th></tr></thead>
+ <tbody><tr><td>글과 설명서</td><td><code>/setup</code>에서 <code>/manual</code>로 연결</td></tr>
+ <tr><td>이전 문구</td><td>여기</td></tr>
+ <tr><td>수정 문구</td><td>필터 끼우는 방향과 설치 순서</td></tr>
+ <tr><td>수정 이유</td><td>설명서에 있는 설치 그림을 찾기 쉽게 안내</td></tr>
+ </tbody></table>
+ <p><a href="/posts/qa-001-1kajydk.html">앵커텍스트 변경 목록을 대조하는 절차</a></p>
+ <p>외부 도구의 점수가 바뀌었다면 실제 링크가 사라졌는지, 검색 노출도 줄었는지 따로 확인하세요. <a href="/posts/myth-004-1dj543e.html">도메인 점수 하락 전후의 기록 비교</a></p>
+ <p>링크 거부는 스팸성 링크가 많고 그로 인해 직접 조치가 적용됐거나 적용될 우려가 있을 때 검토하세요. <a href="https://support.google.com/webmasters/answer/2648487?hl=ko">Google의 링크 거부 기준</a></p>
  </section>
- <section class="container" style="max-width:900px;margin:32px auto;padding:0 16px"><h2>앵커텍스트 정비는 어떤 순서로 점검하나요?</h2><p>전후 문맥 호환을 대조하고, 목적지 페이지에서 독자가 실질적인 답을 얻는지 확인한 뒤, 유실 경로와 링크 속성을 점검하고 정비 내역을 변경 목록에서 대조하는 순서입니다. 인위적인 분산 비율이 무해성을 보증하지는 않습니다.</p><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;font-weight:700;padding:8px 0">확인 기준</caption><tbody><tr><th scope="row">문맥 호환</th><td>링크 라벨이 앞뒤 문장과 연결된 페이지 내용과 맞는지 대조</td></tr><tr><th scope="row">목적지 일치</th><td>목적지에서 독자가 얻는 정보가 라벨의 약속과 맞는지 확인</td></tr><tr><th scope="row">유실·속성</th><td>유실 경로와 링크 속성 점검, 대량 스팸 링크만 신중히 검토</td></tr><tr><th scope="row">내역 대조</th><td>이미 쓰는 주소는 유지하고 바꾼 라벨과 이유를 목록에서 대조</td></tr></tbody></table><p>세부 대조법은 <a href="posts/qa-001-1kajydk.html">앵커텍스트 이식 및 목적지 대조 가이드</a></p></section>
-</main>
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="xqmthhs" aria-label="최신 글 피드" style="padding:60px 20px;border-top:1px solid rgba(128,128,128,.18);border-bottom:1px solid rgba(128,128,128,.18)">
- <div style="max-width:1100px;margin:0 auto">
- <h3 style="font-size:1.5rem;font-weight:800;color:inherit;text-align:center;margin-bottom:32px;letter-spacing:-0.025em">최신 관련 포스트</h3>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
- 
- <article data-rpc="1" class="xqmthhc" style="background:transparent;border-radius:12px;padding:24px;border:1px solid rgba(128,128,128,.2);transition:transform 0.3s ease;display:flex;flex-direction:column;justify-content:space-between;min-height:220px" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
- <div>
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:0.8rem;opacity:.6">
- <span>REVIEW</span>
- <time datetime="2026-06-11">2026-06-11</time>
- </div>
- <h4 style="font-size:1.1rem;font-weight:700;color:inherit;margin-bottom:8px;line-height:1.4">형님, 그 아이보리 인솔 로고 찍혀있으면 무조건 가짜야 (내부자가 폭로하는 2023 리스탁의 진실)</h4>
- <p style="font-size:0.875rem;opacity:.8;line-height:1.6;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis">형님께서 혹시 2023 년 리스탁 물량을 보셨나요? 겉보기엔 완벽해 보이지만, 인솔을 꺼내드는 순간 소름이 돋을 만큼 명확한 차이가 드러난답니다. 초기 오리지널 런 때는 로고 가장자리가 미세하게 번지는 '블리딩' 현상이 있었거든요. 그런데 이번 리스탁 분은 그 특유의 거친 질감 대신, 레이저 컷팅처럼 지나치게 매끄러운 윤곽을 가지고 있어요. 😱💦</p>
- </div>
- <a href="posts/field_note-001-3xs7nl.html" style="align-self:flex-start;text-decoration:none;color:inherit;opacity:.85;font-size:0.9rem;font-weight:600;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.85'">자세히 보기 →</a>
- </article>
- 
- <article data-rpc="1" class="xqmthhc" style="background:transparent;border-radius:12px;padding:24px;border:1px solid rgba(128,128,128,.2);transition:transform 0.3s ease;display:flex;flex-direction:column;justify-content:space-between;min-height:220px" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
- <div>
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:0.8rem;opacity:.6">
- <span>REVIEW</span>
- <time datetime="2026-06-11">2026-06-11</time>
- </div>
- <h4 style="font-size:1.1rem;font-weight:700;color:inherit;margin-bottom:8px;line-height:1.4">정보의 부재를 분석하는 방법</h4>
- <p style="font-size:0.875rem;opacity:.8;line-height:1.6;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis">관찰 기록을 시작해 볼까요? 1972 년 청문회 기록을 들여다보면 대부분의 사람들은 공개된 증언 내용에만 집중하더라고요. 하지만 전직 분석관으로서 제가 가장 주목한 건 '공개되지 않았다'는 사실이 아니라, 문서 번호가 연속되지 않게 뚝 끊겨 있는 그 미세한 간격이었습니다. 마치 누군가 가위로 오려낸 것처럼 깔끔하게 사라진 페이지들 말이에요. ^^</p>
- </div>
- <a href="posts/field_note-001-n36w39.html" style="align-self:flex-start;text-decoration:none;color:inherit;opacity:.85;font-size:0.9rem;font-weight:600;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.85'">자세히 보기 →</a>
- </article>
- 
- 
- 
- 
- 
- 
- </div>
- </div>
-</section>
+ </main>
 <footer>
  <div class="container footer-grid">
  <div>
- <p style="color: var(--neon-poison); margin-bottom: 10px;">SHIBUYA AGA LAB // TOKYO_SEO_BRUTALIST</p>
- <p style="color: var(--text-gray); font-size: 0.8rem;">시부야 아가 — 고성능 앵커텍스트 지수 모발이식 제어 아카이브. 본 페이지는 SEO 은유적 예술 작품입니다.</p>
+ <p style="color: var(--neon-poison); margin-bottom: 10px;">SHIBUYA AGA</p>
+ <p style="color: var(--text-gray); font-size: 0.8rem;">시부야 아가 — 링크 문구 및 도착 페이지 점검</p>
  </div>
  <div>
  <div style="margin-bottom: 15px;">
- <a href="https://pbn-builder.xyz/?utm_source=shibuya-aga&amp;utm_medium=tier2_referral&amp;utm_campaign=지수 성장 클리닉 안내-marketing" class="footer-links">서비스 문의</a>
- <a href="posts/qa-001-1kajydk.html" class="footer-links">점검 가이드</a>
+ <a href="/about.html" class="footer-links">사이트 소개</a>
  </div>
  <p style="color: var(--text-gray); font-size: 0.72rem;">© 2026 Shibuya AGA. All rights reserved.</p>
  </div>
  </div>
  </footer>
 
-<section data-지수 성장 클리닉 안내-lead-route="campaign" aria-label="문의"><a class="btn-brutal" href="https://pbn-builder.xyz/?utm_source=shibuya-aga&amp;utm_medium=tier2_referral&amp;utm_campaign=지수 성장 클리닉 안내-marketing">대표 사이트에서 문의</a></section>
+<section data-지수 성장 클리닉 안내-lead-route="campaign" aria-label="문의"><a class="btn-brutal" href="https://pbn-builder.xyz/?utm_source=shibuya-aga&amp;utm_medium=tier2_referral&amp;utm_campaign=지수 성장 클리닉 안내-marketing" rel="sponsored">대표 사이트에서 링크 점검 범위 문의</a></section>
 </body>
 </html>
